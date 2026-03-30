@@ -91,7 +91,7 @@ object KeyDecoder {
     } else None
   }
 
-  implicit val decodeKeyURI: KeyDecoder[URI] = new KeyDecoder[URI] {
+  implicit lazy val decodeKeyURI: KeyDecoder[URI] = new KeyDecoder[URI] {
     final def apply(key: String): Option[URI] =
       try Some(new URI(key))
       catch {

@@ -28,8 +28,8 @@ ThisBuild / libraryDependencySchemes +=
 
 val opticsVersion = "0.15.0"
 
-val catsVersion = "2.13.0"
-val jawnVersion = "1.6.0"
+val catsVersion = "2.13.0-163-4e0ca65-20260212T233135Z-SNAPSHOT"
+val jawnVersion = "1.6.0-187-50b8d59-20260212T233438Z-SNAPSHOT"
 val shapelessVersion = "2.3.13"
 
 val paradiseVersion = "2.1.1"
@@ -285,8 +285,8 @@ lazy val generic = circeCrossModule("generic")
   )
   .jsSettings(
     libraryDependencies ++= Seq(
-      "org.typelevel" %% "jawn-parser" % jawnVersion % Test,
-      "io.github.cquiroz" %%% "scala-java-time" % scalaJavaTimeVersion % Test
+      // "org.typelevel" %% "jawn-parser" % jawnVersion % Test,
+      // "io.github.cquiroz" %%% "scala-java-time" % scalaJavaTimeVersion % Test
     )
   )
   .dependsOn(core, tests % Test)
@@ -346,7 +346,8 @@ lazy val literal = circeCrossModule("literal", CrossType.Pure)
 lazy val parser =
   circeCrossModule("parser")
     .jvmConfigure(_.dependsOn(jawn.jvm))
-    .jsConfigure(_.dependsOn(scalajs))
+    // .jsConfigure(_.dependsOn(scalajs))
+    .jsConfigure(_.dependsOn(jawn.js))
     .nativeConfigure(_.dependsOn(jawn.native))
     .dependsOn(core)
 

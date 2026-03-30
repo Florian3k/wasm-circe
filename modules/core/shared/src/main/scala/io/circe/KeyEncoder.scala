@@ -65,7 +65,7 @@ object KeyEncoder {
     final def apply(key: UUID): String = key.toString
   }
 
-  implicit val encodeKeyURI: KeyEncoder[URI] = new KeyEncoder[URI] {
+  implicit lazy val encodeKeyURI: KeyEncoder[URI] = new KeyEncoder[URI] {
     final def apply(key: URI): String = key.toString
   }
 

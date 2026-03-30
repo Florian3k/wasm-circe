@@ -714,5 +714,5 @@ object Json {
     case (x, y)                     => x.isNull && y.isNull
   }
 
-  implicit final val showJson: Show[Json] = Show.fromToString[Json]
+  implicit final val showJson: Show[Json] = /*Show.fromToString[Json]*/ new Show[Json] { def show(v: Json) = String.valueOf(v) }
 }
