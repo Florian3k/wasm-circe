@@ -7,11 +7,13 @@ val Scala3V: String = "3.3.7"
 
 ThisBuild / startYear := Some(2024)
 ThisBuild / tlBaseVersion := "0.14"
+ThisBuild / version := "0.14.15-WASM-1"
+ThisBuild / isSnapshot := false
 ThisBuild / tlCiReleaseBranches := Seq() // set to `series/0.14.x` once we get the automated publishing process up and running
 ThisBuild / tlCiReleaseTags := true
 ThisBuild / tlFatalWarnings := false // we currently have a lot of warnings that will need to be fixed
 
-ThisBuild / organization := "io.circe"
+ThisBuild / organization := "io.github.florian3k.circe"
 ThisBuild / crossScalaVersions := List(Scala3V, Scala212V, Scala213V)
 ThisBuild / scalaVersion := Scala213V
 
@@ -28,8 +30,8 @@ ThisBuild / libraryDependencySchemes +=
 
 val opticsVersion = "0.15.0"
 
-val catsVersion = "2.13.0-163-4e0ca65-20260212T233135Z-SNAPSHOT"
-val jawnVersion = "1.6.0-187-50b8d59-20260212T233438Z-SNAPSHOT"
+val catsVersion = "2.13.0-WASM-1"
+val jawnVersion = "1.6.0-WASM-1"
 val shapelessVersion = "2.3.13"
 
 val paradiseVersion = "2.1.1"
@@ -260,7 +262,7 @@ lazy val numbers = circeCrossModule("numbers")
 
 lazy val core = circeCrossModule("core")
   .settings(
-    libraryDependencies += "org.typelevel" %%% "cats-core" % catsVersion,
+    libraryDependencies += "io.github.florian3k.cats" %%% "cats-core" % catsVersion,
     Compile / sourceGenerators += Def.task {
       val managedSource = (Compile / sourceManaged).value
       val currentScalaVersion = (Compile / scalaBinaryVersion).value
@@ -285,7 +287,7 @@ lazy val generic = circeCrossModule("generic")
   )
   .jsSettings(
     libraryDependencies ++= Seq(
-      // "org.typelevel" %% "jawn-parser" % jawnVersion % Test,
+      // "io.github.florian3k.jawn" %% "jawn-parser" % jawnVersion % Test,
       // "io.github.cquiroz" %%% "scala-java-time" % scalaJavaTimeVersion % Test
     )
   )
@@ -300,7 +302,7 @@ lazy val genericSimple = circeCrossModule("generic-simple", CrossType.Pure)
   )
   .platformsSettings(JSPlatform, NativePlatform)(
     libraryDependencies ++= Seq(
-      "org.typelevel" %% "jawn-parser" % jawnVersion % Test,
+      "io.github.florian3k.jawn" %%% "jawn-parser" % jawnVersion % Test,
       "io.github.cquiroz" %%% "scala-java-time" % scalaJavaTimeVersion % Test
     )
   )
@@ -315,7 +317,7 @@ lazy val shapes = circeCrossModule("shapes", CrossType.Pure)
   )
   .platformsSettings(JSPlatform, NativePlatform)(
     libraryDependencies ++= Seq(
-      "org.typelevel" %% "jawn-parser" % jawnVersion % Test,
+      "io.github.florian3k.jawn" %%% "jawn-parser" % jawnVersion % Test,
       "io.github.cquiroz" %%% "scala-java-time" % scalaJavaTimeVersion % Test
     )
   )
@@ -329,13 +331,13 @@ lazy val literal = circeCrossModule("literal", CrossType.Pure)
       "org.scalacheck" %%% "scalacheck" % scalaCheckVersion % Test,
       "org.scalameta" %%% "munit" % munitVersion % Test,
       "org.scalameta" %%% "munit-scalacheck" % munitScalaCheckVersion % Test
-    ) ++ (if (tlIsScala3.value) Seq("org.typelevel" %%% "jawn-parser" % jawnVersion % Provided)
+    ) ++ (if (tlIsScala3.value) Seq("io.github.florian3k.jawn" %%% "jawn-parser" % jawnVersion % Provided)
           else Seq("com.chuusai" %%% "shapeless" % shapelessVersion))
   )
   .platformsSettings(JSPlatform, NativePlatform)(
     libraryDependencies ++= Seq(
       "io.github.cquiroz" %%% "scala-java-time" % scalaJavaTimeVersion % Test,
-      "org.typelevel" %%% "jawn-parser" % jawnVersion % Provided
+      "io.github.florian3k.jawn" %%% "jawn-parser" % jawnVersion % Provided
     )
   )
   .nativeSettings(
@@ -379,7 +381,7 @@ lazy val testing = circeCrossModule("testing")
     },
     libraryDependencies ++= Seq(
       "org.scalacheck" %%% "scalacheck" % scalaCheckVersion,
-      "org.typelevel" %%% "cats-laws" % catsVersion,
+      "io.github.florian3k.cats" %%% "cats-laws" % catsVersion,
       "org.typelevel" %%% "discipline-core" % disciplineVersion
     )
   )
@@ -427,7 +429,7 @@ lazy val hygiene = circeCrossModule("hygiene")
 lazy val jawn = circeCrossModule("jawn", CrossType.Full)
   .settings(
     libraryDependencies ++= Seq(
-      "org.typelevel" %%% "jawn-parser" % jawnVersion,
+      "io.github.florian3k.jawn" %%% "jawn-parser" % jawnVersion,
       "org.scalameta" %%% "munit" % munitVersion % Test,
       "org.typelevel" %%% "discipline-munit" % disciplineMunitVersion % Test
     )
@@ -472,9 +474,14 @@ lazy val benchmark = circeModule("benchmark")
   .enablePlugins(JmhPlugin, NoPublishPlugin)
   .dependsOn(core.jvm, generic.jvm, jawn.jvm, pointer.jvm)
 
-ThisBuild / homepage := Some(url("https://github.com/circe/circe"))
+ThisBuild / homepage := Some(url("https://github.com/Florian3k/wasm-circe"))
+ThisBuild / scmInfo := Some(ScmInfo(
+  url("https://github.com/Florian3k/wasm-circe"),
+  "scm:git:https://github.com/Florian3k/wasm-circe.git"
+))
 ThisBuild / licenses := Seq(License.Apache2)
 ThisBuild / developers := List(
+  tlGitHubDev("Florian3k", "Florian3k"),
   Developer("travisbrown", "Travis Brown", "travisrobertbrown@gmail.com", url("https://twitter.com/travisbrown")),
   Developer("zmccoy", "Zach McCoy", "zachabbott@gmail.com", url("https://twitter.com/zachamccoy")),
   Developer("zarthross", "Darren Gibson", "zarthross@gmail.com", url("https://twitter.com/zarthross")),
